@@ -1,0 +1,232 @@
+# Subnetting Practice Questions
+
+```
+SUBNETTING PRACTICE — Matt Black
+
+Q1: Convert 21 and 23 to binary.
+Answer: 00010101, 00010111
+Work: 
+128, 64, 32, 16, 8, 4, 2, 1
+16 + 4 + 1 = 21 -> 00010101
+16 +4 + 2 + 1 = 23 -> 00010111
+
+
+Q2:  Identify the tier and AZ for 10.20.12.50
+Answer: Private subnet 1, AZ us-east-b
+Work:
+In the third octet, 10s place is for the teir, and the 1s place is for the AZ.
+10 -> private subnet 1 , 2 -> AZ b
+
+
+Q3: Calculate the mask, total addresses and AWS assignable addresses for /26
+Answer: Mask- 255.255.255.192, Total adresses- 64, AWS assignable addresses - 59
+Work:
+Mask...26. Meaning that the first 2 of the 4th octet are 1. -> 255.255.255.192
+11111111.11111111.11111111.1100000000 ->128 + 64 = 192
+Total adresses..Add up the rest of the octet. 32 + 16 + 8 + 4 +2 + 1 = 64 adresses
+AWS assignable addresses... AWS keeps 5 adresses so 64 - 5 = 59 addresses
+
+
+Q4: Does 10.20.13.0/24 overlap 10.20.0.0/20?
+Answer: Yes, 10.20.13.0/24 does overlap 10.20.0.0/20. 0/20 is has more addresses than 0/24. The overlap occours at 10.20.13.0 - 10.20.13.225. 0/20 means the third octet can go up to 15.
+Work:
+0/24 -> 11111111.11111111.11111111.00000000
+0/20 -> 11111111.11111111.11110000.00000000
+
+
+Q5:  Is 172.31.255.254 RFC 1918? What about 172.32.0.1?
+Answer: Yes. 172.31.255.254 is within range to be RFC1918. 172.32.0.1 is not RFC 1918. It does not fall withing the inclusive range.  
+Work:
+172.16.0.0/12 -> 172.16.0.0 - 172.31.255.255. 172.31.255.254 falls inside the range.
+172.32.0.1 is outside of the range. The second octet is greater than the octet in the inclusive range.
+
+
+Q6: Why can an EC2 instance in a public subnet connect to a private Aurora instance without a NAT gateway?
+Answer: An EC2 instance in a public subnet can connect with a private Aurora instance because it is within the VPC. A NAT gateway would be needed if it the private subnet was being accessed from outside of the VPC. Fixed: VPCs have local routing that allows the EC2 to access resources in the private subnet.
+Work:
+I searched up the reasoning, and it said that VPCs automatically have local routing that replaces the need for a NAT gateway.
+
+
+Q7: Divide 10.20.50.0/24 into four /26 networks
+Answer:  10.20.51.0/26, 10.20.52.0/26, 10.20.53.0/26, 10.20.51.0/26
+		Fixed: 10.20.50.0/26, 10.20.50.64/26, 10.20.50.128/26, 10.20.50.192/26 
+		I changed the wrong octet when i was supposed to seperate the networks.
+Work:
+10.20.50.0/24 -> 10.20.50.0 - 10.20.50.255      255 adresses
+0/26 =  64 adresses...64 x 4 = 156 (doesnt exceed 255)
+
+---
+
+Q8: Convert **192** to binary
+Answer: 11000000
+Work:
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+128 + 64  = 192 
+
+
+Q9: Convert **00101101** to decimal
+Answer: 45.0
+Work:
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+ 32 + 8 +4 + 1 = 45
+ 
+ 
+Q10: How many **total** addresses are in a **/28**? How many can you actually use in an **AWS** subnet that size?
+Answer: 16 total adresses, 11 actual addresses
+Work:
+11111111.11111111.11111111.11110000 -> 255.255.255.0 - 255.255.255.15
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+8 +4 + 2 +1 + 1 = 16 total - 5 = 11 actual 
+
+
+Q11: The Class A private range is **10.0.0.0/8**. What are its **first** and **last** addresses? Is **10.255.255.254** a private address? Is **11.0.0.1**? Why or why not?
+Answer: The first address is 10.0.0.0, the last is 10.255.255.255. 
+		Yes, it is a private address. 
+		11.0.0.1 is not because it is outside of RFC 1918 range.
+Work:
+0/8 -> 10.0.0.0 - 10.255.255.255
+10.255.255.254 is within the RFC range
+11.0.0.1 is outside of the RFC 1918 range which ends at 10.255.255.255
+
+
+Q12:  Write the **/20** subnet mask in dotted decimal. Show the mask in binary first.
+Answer: 11111111.11111111.11110000.00000000 | 255.255.240.0
+Work:
+/20 -> 32-20 = 12 -> 11111111.11111111.11110000.00000000
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+128 + 64 + 32 + 16 = 240
+255.255.240.0
+
+---
+
+Q13: An instance has the address **10.20.37.200/22**. What is the **network address** of its subnet, the **last address**, and the **AWS usable range**? How many AWS usable addresses is that?
+Answer: 10.20.37.36, Usable range = 10.255.252.0 - 10.255.255.255, Usable addresses = 1,019 usable. Fixed: 10.20.36.0/22, Usable range-  10.20.36.4 - 10.20.39.255,  Usable addresses = 1,019 
+Work:
+10.20.37.200
+256 - 252 = 4. Closest multiple of 4 to 37 is 36...10.20.37.36
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 -> 128 + 64 + 32 + 16 + 8 + 4 = 252
+/22 -> 24-22 = 2 -> 11111111.11111111.11111100.00000000 -> 
+Usable range  - 10.255.252.0 - 10.255.255.255
+Usable adresses - 2^10 = 1,024 total - 5 = 1,019 usable
+Fixed:  
+256 - 252 = 4. Closest multiple of 4 to 37 is 36
+third octet increases by 4.
+10.20.0.0 - 10.20.3.255 , 10.20.4.0, 10.20.7.255,...10.20.36.0-10.20.39.255. Because the 37 in the third octet belongs to the block of 36, the subnet is 10.20.36.0/22
+Aws uses the first 4 addresses (0-4) and the last address. 10.20.36.4-10.20.39.255
+
+
+
+Q14: Your VPC is **10.84.0.0/16**. Which of these could be a subnet in it: **a)** 10.84.4.0/22, **b)** 10.84.6.0/23, **c)** 10.84.5.0/23, **d)** 10.85.0.0/24? For each one that **can't**, say why. Then: do any of the valid ones **overlap** each other?
+Answer: Yes, Yes, Yes, No...The subnet is out of the range of the VPC network. 
+There are overlaps with answer a and b. A and c also overlap.
+Work:
+
+10.84.0.0/16 
+range - 10.84.0.0 - 10.84.255.255
+
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 -> 128 + 64 + 32 + 16 + 8 + 4 = 252
+10.84.4.0/22 , mask 255.255.252.0
+256-252 = 4 
+range - 10.84.4.0 - 10.84.7.255
+Yes
+
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 -> 128 + 64 + 32 + 16 + 8 + 4 + 2 = 254
+10.84.6.0/23, mask 255.255.248.0
+256-254 = 2
+range - 10.84.6.0 - 10.84.7.255
+Yes
+
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 -> 128 + 64 + 32 + 16 + 8 + 4 + 2 = 254
+10.84.5.0/23, mask 255.255.248.0
+256 -254 = 2
+range - 10.84.4.0 - 10.84.5.255
+Yes
+
+
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 -> 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255
+10.85.0.0/24, mask 255.255.255.0
+256-255 = 1
+range - 10.85.0.0 - 10.85.0.255
+No
+
+
+Q15: A team needs a subnet with **at least 500 usable addresses** in AWS. What is the **smallest** subnet (largest prefix number) that works? Show why one size smaller doesn't.
+Answer: /23 is the smallest size that will give at least 500 usable subnet. One size smaller gives less than 300 available adresses. 
+Work: 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 
+/26 -> 11111111.11111111.11111111.11000000  -> 2^6 = 64
+/24 -> 2^8 = 256
+/22 -> 2^10 = 1,024
+/23 -> 2^9 = 512 adresses - 5 = 507 usable
+
+
+Q16: Split **10.84.10.0/24** into **8 equal subnets**. What prefix do they use? List all eight.
+Answer: 10.84.10.0/27, 10.84.10.32/27, 10.84.10.64/27, 10.84.10.96/27, 10.84.10.128/27, 10.84.10.160/27, 10.84.10.192/27, 10.84.10.224/27              Prefix - /27
+Work:
+10.84.10.0
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+/24 - 256 addresses - 255.255.255.0
+256/8 = 32 
+/27 - 11111111.11111111.11111111.11100000 - 2^5 = 32
+1. 10.84.10.0/27 
+2. 10.84.10.32/27
+3. 10.84.10.64/27
+4. 10.84.10.96/27
+5. 10.84.10.128/27
+6. 10.84.10.160/27
+7. 10.84.10.192/27
+8. 10.84.10.224/27
+ 
+
+
+Q17: A subnet mask is **255.255.255.224**. What is the prefix (`/?`)? How many total addresses, and how many AWS usable?
+Answer: Prefix /27, 32 total adresses, 27 usable adresses
+Work:
+255.255.255.224 -> 1111111.11111111.11111111.11100000
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 -> 128 + 64 + 32  = 224 -> 24 + 3 = 27
+/27 -> 2^5 = 32 total
+32-5 = 27 usable
+
+
+---
+
+Q18: **Design under constraints.** Your VPC is **10.50.0.0/16**. You need **3 public subnets** with at least **200** usable addresses each, and **6 private subnets** with at least **1,000** usable addresses each, spread across 3 AZs. Give a CIDR for all nine. None may overlap, and each must start on a valid boundary for its size. Explain how you chose the sizes and the starting addresses.
+Answer:
+Work: 3 public w 200 min , 6 private w 1000 min - 9 total , no overlap 
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
+VPC - 10.50.0.0 - 10.50.255.255  | 2^16 = 65,536
+/24 = 256 ... so public will all be /24 prefix -> 255.255.255.0 - 255.255.255.255
+/22 = 1,024... private  will be /22 prefix -- 255-3 = 252 -> 255.255.252.0
+
+
+ VPC: 10.50.0.0/16
+
+Public Subnet
+a 10.50.1.0/24
+b 10.50.2.0/24
+c 10.50.3.0/24
+
+Private Subnet 1
+a 10.50.11.0
+b
+c
+
+Q19:**Which way does the packet go?** A subnet's route table has three routes:
+
+Destination   |   Target
+10.20.0.0/16   |   local
+10.30.0.0/16   |  pcx-0abc   (a VPC peering connection)
+0.0.0.0/0    |    igw-0abc   (the Internet Gateway)
+
+For each destination, which route is used: **a)** 10.20.22.81, **b)** 10.30.4.4, **c)** 8.8.8.8, **d)** 10.99.0.5? Then answer: `0.0.0.0/0` matches **every** address, so why doesn't 10.20.22.81 go to the Internet Gateway? And what really happens to the packet in **d)**?
+Answer:
+Work:
+
+
+
+
+Q20: **Don't collide with the office.** Your company's on-premises network uses **10.0.0.0/12**, and you're about to connect a new VPC to it over a VPN. Which of these VPC CIDRs are **safe** (no overlap): **a)** 10.20.0.0/16, **b)** 10.8.0.0/16, **c)** 10.15.0.0/16, **d)** 10.16.0.0/12? Prove every answer in binary, using the second octet.
+Answer:
+Work:
+
+
+```
