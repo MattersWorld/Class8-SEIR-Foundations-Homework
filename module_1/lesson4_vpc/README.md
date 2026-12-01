@@ -29,7 +29,7 @@
 
 My binary game high score: **15200**
 
-Subnetting practice: how many I got right on the first try (out of 20), and the one that took me longest: I got 14 right on my first try. The ones that are taking me the longest are 18-20.
+Subnetting practice: How many I got right on the first try (out of 20), and the one that took me longest: I got 14 right on my first try. The ones that are taking me the longest are 18-20.
 
 My VPC CIDR and region: **10.198.0.0/16 us-east-1**
 
