@@ -10,6 +10,13 @@ To  put the EC2s into different subnets, first I had to make a launch template t
 | B        | 2026-12-1    | America/New York | us-east-1b | 10.198.2.0/24                  | 10.198.2.12  | vpc-0b3c960f50981cc06 | i-078679353bdd83ca3 | ec2-52-90-199-10.compute-1.amazonaws.com   | `screenshots/public_subnet_b.jpg` | Yes         |
 | C        | 2026-12-1    | America/New York | us-east-1c | 10.198.13.0/24                 | 10.198.3.25  | vpc-0b3c960f50981cc06 | i-01999e275a4e6c6c8 | ec2-54-221-0-102.compute-1.amazonaws.com   | `screenshots/public_subnet_c.jpg` | Yes         |
 
+## B.A.M_7.1
+Public 1a: 10.198.1.0/24
+Mask- 11111111.11111111.11111111.00000000
+Usable addresses- 10.198.1.4 to 10.198.1.255
 
+Private 2b: 10.198.22.0/24
+Mask- 11111111.11111111.11111111.00000000
+Usable addresses- 10.198.22.4- 10.198.22.255
 
-
+I was wrong about the last available address. I said 255 because I know that AWS uses the last address and that the last octet technically has 256 addresses. I forgot that subnet masks actually stop at 255, meaning that 254 would be the actual last address available.
