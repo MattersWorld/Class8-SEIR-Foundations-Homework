@@ -190,13 +190,37 @@ Work:
 ---
 
 Q18: **Design under constraints.** Your VPC is **10.50.0.0/16**. You need **3 public subnets** with at least **200** usable addresses each, and **6 private subnets** with at least **1,000** usable addresses each, spread across 3 AZs. Give a CIDR for all nine. None may overlap, and each must start on a valid boundary for its size. Explain how you chose the sizes and the starting addresses.
-Answer:
+Answer:  VPC: 10.50.0.0/16
+
+Public Subnet
+a 10.50.1.0/24
+b 10.50.2.0/24
+c 10.50.3.0/24
+
+Private Subnet 1
+a 10.50.4.0/22
+b 10.50.8.0/22
+c 10.50.12.0/22
+
+Private Subnet 2
+a 10.50.24.0/22
+b 10.50.28.0/22
+c 10.50.32.0/22
+
+I chose the sizes by picking a CIDR that acommodates the requested size for each subnet.
+For the public subnets, I kknow from memory that each octet added up is 256 addresses, so the 200 address need was covered by /24.
+The 1000 need was solved by me knowing that (256x2)x is over 1,000. That would be 2^10. 32-10 = 22 therefore the CIDR is /22.
+To pick the starting addresses, public would need a new number in the third octet due to each one using up all 256 addresses. 
+For the private subnets, 1,024 / 256 = 4 meaning each subnet will increase the third octet by 4. So I started at 10.50.4 to make sure that the octets were all multiples of 4, but also would not overlap with the public subnets.
+The second private subnet begins at 24 to mirror the first private subnet but also remain identifably seperate. 
+
 Work: 3 public w 200 min , 6 private w 1000 min - 9 total , no overlap 
 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
 VPC - 10.50.0.0 - 10.50.255.255  | 2^16 = 65,536
 /24 = 256 ... so public will all be /24 prefix -> 255.255.255.0 - 255.255.255.255
-/22 = 1,024... private  will be /22 prefix -- 255-3 = 252 -> 255.255.252.0
-
+/22 = 1,024... private  will be /22 prefix -- 255-3 = 252 -> 255.255.252.0 - 255.255.255.255
+2^10 = /22 -> 11111111.11111111.11111100.00000000
+256-252 = 4 bits 
 
  VPC: 10.50.0.0/16
 
@@ -206,9 +230,14 @@ b 10.50.2.0/24
 c 10.50.3.0/24
 
 Private Subnet 1
-a 10.50.11.0
-b
-c
+a 10.50.4.0/22
+b 10.50.8.0/22
+c 10.50.12.0/22
+
+Private Subnet 2
+a 10.50.24.0/22
+b 10.50.28.0/22
+c 10.50.32.0/22
 
 Q19:**Which way does the packet go?** A subnet's route table has three routes:
 
@@ -218,15 +247,49 @@ Destination   |   Target
 0.0.0.0/0    |    igw-0abc   (the Internet Gateway)
 
 For each destination, which route is used: **a)** 10.20.22.81, **b)** 10.30.4.4, **c)** 8.8.8.8, **d)** 10.99.0.5? Then answer: `0.0.0.0/0` matches **every** address, so why doesn't 10.20.22.81 go to the Internet Gateway? And what really happens to the packet in **d)**?
-Answer:
-Work:
+Answer: 10.20.0.0/16: a, 10.30.0.0/16:  b,  0.0.0.0/0: c, d
+10.20.22.81 doesn't go to the internet gateway because of the principle of the Longest Prefix Match. It mathes octets with 10.20.0.0/16 more than it does with 0.0.0.0/0 therefore it gets priority. AWS will pick the more local route.
+In d, the packet is denied because it goes to the internet gateway but has a RFC 1918 private network destination. Because of this, it gets dropped.
 
+Work:
+ Destination:
+ 10.20.0.0/16
+ a,
+ 
+ 10.30.0.0/16
+ b
+ 
+ 0.0.0.0/0
+ c, d
+
+10.20.22.81 doesn't go to the internet gateway because of the principle of the Longest Prefix Match. It mathes octets with 10.20.0.0/16 more than it does with 0.0.0.0/0 therefore it gets priority. AWS will pick the more local route.
+In d, the packet is denied because it goes to the internet gateway but has a RFC 1918 private network destination. Because of this, it gets dropped.
 
 
 
 Q20: **Don't collide with the office.** Your company's on-premises network uses **10.0.0.0/12**, and you're about to connect a new VPC to it over a VPN. Which of these VPC CIDRs are **safe** (no overlap): **a)** 10.20.0.0/16, **b)** 10.8.0.0/16, **c)** 10.15.0.0/16, **d)** 10.16.0.0/12? Prove every answer in binary, using the second octet.
-Answer:
+Answer: b and c are safe . In binary, their second octets don't use any of the addresses that the on-prem network reserves. 
 Work:
+128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
 
+10.0.0.0/12 -> 00001010.00000000.00000000.00000000
+subnet mask - 11111111.11110000.00000000.00000000 - 255.240.0.0
+256-240= 16
+
+a 10.20.0.0/16 -> 00001010.00010100.00000000.00000000.
+subnet mask - 11111111.11111111.00000000.00000000 - 255.255.0.0
+256-255= 1
+*Overlap*
+
+b 10.8.0.0/16 -> 00001010.00001000.00000000.00000000
+subnet mask - 11111111.11111111.00000000.00000000 - 255.255.0.0
+
+c 10.15.0.0/16 -> 00001010.00001111.00000000.00000000
+subnet mask - 11111111.11111111.00000000.00000000 - 255.255.0.0
+
+
+d 10.16.0.0/12 -> 00001010.00010000.00000000.00000000
+subnet mask - 11111111.11110000.00000000.00000000 - 255.240.0.0
+*Overlap*
 
 ```

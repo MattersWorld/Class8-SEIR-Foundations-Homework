@@ -14,9 +14,11 @@ To  put the EC2s into different subnets, first I had to make a launch template t
 Public 1a: 10.198.1.0/24
 Mask- 11111111.11111111.11111111.00000000
 Usable addresses- 10.198.1.4 to 10.198.1.255
+**Fixed:10.198.1.4 to 10.198.1.254**
 
 Private 2b: 10.198.22.0/24
 Mask- 11111111.11111111.11111111.00000000
 Usable addresses- 10.198.22.4- 10.198.22.255
+**Fixed: 10.198.22.4- 10.198.22.254**
 
 I was wrong about the last available address. I said 255 because I know that AWS uses the last address and that the last octet technically has 256 addresses. I forgot that subnet masks actually stop at 255, meaning that 254 would be the actual last address available.
