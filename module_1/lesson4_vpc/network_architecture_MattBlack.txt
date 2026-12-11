@@ -22,9 +22,9 @@ B 10.198.22.0/24
 C 10.198.23.0/24	 
 
 ## Why I designed it this way: 
-0/16 and 0/24 refers to the subnet mask of the VPC. The VPC IP ending with 0/16 means that over 65,000 adresses are available for the public and private subnets. 
-Starting out with this much space allows space for the network to grow if necessary. There are 12 subnets in total, so starting with a large number of IP addresses is optimal for network planning.
-The subnet CIDR are 0/24 which represents 256 adresses. 
+/16 and /24 refers to the subnet mask of the VPC. The VPC IP ending with 0/16 means that over 65,000 adresses are available for the public and private subnets. 
+Starting out with this much space allows space for the network to grow if necessary. There are 9 subnets in total, so starting with a large number of IP addresses is optimal for network planning.
+The subnet CIDR are /24 which represents 256 adresses. 
 AWS uses the first 4 and the last ip adresses so each subnet actually has 251 available. There are 3 subnets per availability zone, so it is not necesssary to have a large number of IP addresses available for each subnet.
 The numbering conventions helps you differentiate the teir and AZ of each subnet. 
 The third octet uses single digit numbers for the public subnet, the 10s for the first private subnet, and the 20s for private subnet 2.
