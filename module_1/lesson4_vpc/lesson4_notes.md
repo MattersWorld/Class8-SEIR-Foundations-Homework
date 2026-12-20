@@ -22,3 +22,41 @@ Usable addresses- 10.198.22.4- 10.198.22.255
 **Fixed: 10.198.22.4- 10.198.22.254**
 
 I was wrong about the last available address. I said 255 because I know that AWS uses the last address and that the last octet technically has 256 addresses. I forgot that subnet masks actually stop at 255, meaning that 254 would be the actual last address available.
+
+---
+
+PLAN FAILED:
+  - public-a 10.198.2.0/24 OVERLAPS public-b 10.198.2.0/24
+
+
+
+## B.A.M_7.3
+**CR key & Reviewers Name**  : SNM-18, Darian
+
+**Reviewers Questions & My Answers**: None
+
+**CR I Reviewed**: Darian , NETDG-18 , "In the validation plan you mention that you will "confirm" that the VPC and other parts of it were made correctly. Where exactly are you going to confirm this information?"
+
+
+## B.A.M_7.4
+**What I Double-Checked**: I double-checked the internet gateway route to make sure both my Jira task and the routes matched. I also double-checked all the subnet CIDRs to make sure there was no overlap and that it aligned with my build plan.
+
+**My VPC ID**: vpc-0dbcf9a6a6befa365
+
+**How I Deleted It**: Because I had no instances running or a NAT gateway, I was able to delete the VPC via the My VPC page. From there, I clicked the checkbox by the VPC and went to Actions -> Delete.
+
+
+## B.A.M_7.6
+**Compare BAM_7.2 to matching task**: These tasks are virtually the same. They both specify the CIDR, the subnet masks, the range, total addresses, usable addresses, and more. The task I made was more thorough explaining what a the requirements are to consider the job complete. It also has story points.
+
+**The script doesn't know your *AZs* or *story points*. Where in the code would you add AZs?**:  I would add AZs in the function "build items". They had the arguments of region, CIDR, and subnets. Adding the AZs there would make it possible to add the proper AZ to each iteration.
+
+**Why does the script save `vpc-jira-import.json` *after every ticket*, not once at the end?**: 
+It saves after each ticket so that if anything fails or an error occurs, the successful tickets will be acknowledged instead of the whole process being seen as a failure. Additionally, the tasks that were run properly would have duplicates if they were not accounted for.
+
+
+## B.A.M_7.7
+Gitbash
+AWS-CLI 2.43.7, GNU bash 5.3.12(2)
+SYNTAX OK
+I did not have any problems with this.
