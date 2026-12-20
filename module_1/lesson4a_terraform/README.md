@@ -1,0 +1,37 @@
+# Evidence Table
+
+| Date (local) | Time zone        | Region    | VPC ID                | CIDR         | Terraform version | AWS provider version | `apply` result                                              | Screenshots                                        |
+| ------------ | ---------------- | --------- | --------------------- | ------------ | ----------------- | -------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| 2026-12-11   | America/New York | eu-west-1 | vpc-09bb2c23ff63175ae | 10.32.0.0/16 | 1.17.2            | 3.76.1               | Apply complete! Resources: 1 added, 0 changed, 0 destroyed. | [screenshots/tf_apply.jpg], [screenshots/tf_vpc_console.jpg] |
+
+---
+
+# Evidence Table
+
+| Item                                               | File                                        | Done?    |
+| -------------------------------------------------- | ------------------------------------------- | -------- |
+| Week 7 — everything, including BAM_7.1–7.7         | `../lesson4_vpc/` (every file in Section 3) | **Yes**      |
+| Terraform prerequisite check — every check passing | [tf_prereq_check.jpg]           | **Yes**      |
+| Terraform build — apply, state list, state show    | [screenshots/tf_apply.jpg]                  | **Yes**      |
+| VPC `app1` in the console, `eu-west-1`             | [screenshots/tf_vpc_console.jpg]            | **Yes**      |
+| Terraform build evidence table (Section 6.4)       | in this README                              | **Yes**      |
+| Notes: What Terraform did                          | [lesson4a_notes.md]                         | **Yes**      |
+
+---
+
+## Week 7 items I finished this week:
+12/6 - 12-12: subnetting_practice, B.A.M._7.1, B.A.M._7.2
+12/13- 12/19: B.A.M_7.3 - 7.7
+
+## Did the prerequisite script pass on the first try? If not, what did you fix?
+Yes!
+
+## My VPC ID from Terraform:
+vpc-09bb2c23ff63175ae
+
+---
+
+Extra credit evidence table
+| Item    | Requirement                                                                     | Screenshot                | Done? |
+| ------- | ------------------------------------------------------------------------------- | ------------------------- | ----- |
+| BAM_8.1 | Your own VPC built, checked, and destroyed with Terraform, in a separate folder | [screenshots/BAM_8.1.jpg] | Yes   |
