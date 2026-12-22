@@ -31,7 +31,14 @@ vpc-09bb2c23ff63175ae
 
 ---
 
-Extra credit evidence table
+## Extra credit evidence table
 | Item    | Requirement                                                                     | Screenshot                | Done? |
 | ------- | ------------------------------------------------------------------------------- | ------------------------- | ----- |
 | BAM_8.1 | Your own VPC built, checked, and destroyed with Terraform, in a separate folder | [BAM_8.1.jpg](screenshots/B.A.M_8.1) | Yes   |
+
+
+---
+## 8.6 Evidence table 
+| Date (local) | Time zone        | Bucket name (account number blurred) | State key                | VPC ID                | NAT gateway ID        | Resources added (8.4) | Resources destroyed (8.5) | Screenshots                                                                                              |
+| ------------ | ---------------- | ------------------------------------ | ------------------------ | --------------------- | --------------------- | --------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 2026-12-21   | America/New York | seir-tfstate-XXXXXXXXXXXX-mattb16    | class5/terraform.tfstate | vpc-09bb2c23ff63175ae | nat-01753cc5cfeb3e173 | 10                    | 18                        | [tf_bootstrap.jpg](screenshots/tf_bootstrap.jpg), [tf_migrate.jpg](screenshots/tf_migrate.jpg), [tf_network_apply.jpg](screenshots/tf_network_apply.jpg), [tf_network_console.jpg](screenshots/tf_network_console.jpg), [tf_destroy.jpg](screenshots/tf_destroy.jpg) |

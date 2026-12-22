@@ -31,3 +31,21 @@ terrafrom state show <resource>
 **Where does Terraform show that your `Owner` tag came from `default_tags`, not from `1-VPC.tf`**  : Under the "tags_all" list that can be seen on the plan, apply, and destroy output. The resource above it is from the 1-VPC file. The Owner tag us not inside the resource.
 
 **Why does keeping this in a 'separate folder' keep the class VPC safe?**: Terraform is very sensitive to folder structure. Using separate folders for different terraform projects protects other projects from being altered or ruined by changes. If we did this in the same folder as the class vpc, when we ran terraform destroy it would have destroyed **everything** that was running. This directly puts the class vpc in danger. 
+
+
+---
+## 8.7 Notes
+
+**Remote state and the network**
+
+```
+The s3 bucket needs to be created before the terraform can initialize the backend. The backend does not recognize terraform resource if its made in the same directory.
+
+The terraform init -migrate-state copied the terraform state file to the s3 bucket I made. The head-object command asked for information of the state file inside the bucket, and the exit code 0 means that the terraform infrastructure matches on both ends. 
+
+The internet gateway is meant to connect the **public** subnets to the internet the public route tables route the traffic to 0.0.0.0. The nat gateway allows private subnets to access the internet, therefore it is connected to the private route table.
+
+The private subnets lose access to the internet if the public subnet goes down. With a multi-AZ deployment, if public subnet 1a fails, there would still be  multiple nat gateways for the private subnets 1c and 1b to route to.
+
+I destroyed the network at the end because when a nat gateway and Elastic IPs are made, they are charged hourly. I kept the state file because it is being stored in my s3 bucket. Because the s3 bucket was set up in the bootstrap folder which cannot be accessed by the terraform destroy from the class 5/ folder.
+ ```
