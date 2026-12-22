@@ -6,4 +6,4 @@ One specific  AWS concept that was imperative to the lab was creating and proper
 
 New commands I learned from the lab:
 nano - opens text editor, similar to vi command
-cp-  it is a copy command that does not edit the original file
+cp- it is a copy command that does not edit the original file

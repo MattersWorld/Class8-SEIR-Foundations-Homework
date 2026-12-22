@@ -31,10 +31,10 @@ vpc-09bb2c23ff63175ae
 
 ---
 
-Extra credit evidence table
+## Extra credit evidence table
 | Item    | Requirement                                                                     | Screenshot                | Done? |
 | ------- | ------------------------------------------------------------------------------- | ------------------------- | ----- |
-| BAM_8.1 | Your own VPC built, checked, and destroyed with Terraform, in a separate folder | [BAM_8.1.jpg](screenshots/BAM_8.1.jpg) | Yes   |
+| BAM_8.1 | Your own VPC built, checked, and destroyed with Terraform, in a separate folder | [BAM_8.1.jpg](screenshots/B.A.M_8.1) | Yes   |
 
 
 ---
