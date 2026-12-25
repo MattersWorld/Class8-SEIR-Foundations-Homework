@@ -49,3 +49,15 @@ The private subnets lose access to the internet if the public subnet goes down. 
 
 I destroyed the network at the end because when a nat gateway and Elastic IPs are made, they are charged hourly. I kept the state file because it is being stored in my s3 bucket. Because the s3 bucket was set up in the bootstrap folder which cannot be accessed by the terraform destroy from the class 5/ folder.
  ```
+
+ ## 10.6 Notes
+ **21 Runs**
+
+ ```
+ Run 1 might have taken 10-15 minutes and run 21 took around 5-7 minutes. The *Destroy* step got faster. Knowing that the EIP and Nat gateway charges my account has lead to me being very attentive to the destroy step.
+
+ At first the nat file had a problem with the vpc argument. It was looked at as an error and I wasn't sure what to do to change it. I knew it was not an incorrect code block so I fixed it by running 'terraform init', and 'terraform fmt'. The folder was not initialized for Terraform so the formatting was not recognized by VSCode. Another thing tat gave me an issue along the way was that when I would type out the commands, I would forget to add the "$" symbol and it would ruin the command.
+
+ When you change the name of the resource, terraform will see a new VPC and that the first VPC that was made is no longer apart of the plan, signaling for it to delete the existing vpc and create a new one by the name it was switched to.
+ ```
+

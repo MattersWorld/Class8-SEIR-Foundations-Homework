@@ -1,0 +1,115 @@
+# Terraform interview quiz
+```
+TERRAFORM INTERVIEW QUIZ — Matt Black
+Spotter: Ross
+Teammates I worked with this week: Steven Roscoe
+
+Q1: What is **infrastructure as code**, and what problem does Terraform solve that clicking in the AWS console doesn't?
+
+Answer: Infrastructre as Code is the action of creating or provisioning IT and cloud infrastructure using code, avoiding having to manually provision each component. Terraform soves the problem of not being able to perfectly replicate the same infrastructre each time. You can create a workflow and share it with other people and it will have the same results. Doing the same with ClickOps is not easily replicable.
+
+Worked with:** Steven Roscoe**
+Sources: https://developer.hashicorp.com/terraform/intro / https://aws.amazon.com/what-is/iac/
+Doc link: **N/A**
+
+
+Q2: Walk me through **IPAD**: what do `terraform init`, `plan`, `apply`, and `destroy` each do? Which of them **change real infrastructure**?
+
+Answer: IPAD is a workflow for running Terraform. Init, plan, apply, destroy. Terraform init prepares the directory to run and identify the code and commands. It downloads packages and dependencies necessary. Terraform plan takes the saved code and makes a plan of what infrastructure is going to be made. It will give you the plan as an output and tell you what is going to be made, changed, and destroyed. Terraform apply actually makes the plan on the platform(s). It gives the output for what is made, what is changed, and what was destroyed. Terraform destroy tears down the infrastructre built from the apply step. It displays every component of the infrastructre that is going to be destroyed in order of dependencies. 
+Terraform apply changes real infrastructure. This is the step where components can be destroyed and built. It is the plans being implemented.
+
+Worked with: **Self**
+Sources: https://developer.hashicorp.com/terraform/cli/commands/init / https://developer.hashicorp.com/terraform/intro
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/init /  https://developer.hashicorp.com/terraform/intro
+
+
+Q3: What is a **provider**? Where is it configured in the class 5 files, and what does `version = "~> 3.0"` mean?
+
+Answer: A provider is a a plugin that allows terraform to interact with APIs of platforms. In the class5 files, we find the provider in the 0-Auth file. The version attribute refers to the version of the provider that will be used in terraform. Different versions have minor or major changes that can effect the code.
+
+Worked with: Steven Roscoe
+Sources: https://developer.hashicorp.com/terraform/language/providers
+Doc link: https://developer.hashicorp.com/terraform/language/providers
+
+
+Q4: What is **Terraform state**? What's in it, and why must it never go in a public Git repo?
+
+Answer: Terraform state is a file that contains your active infrastructure and configuration. If it is put on a public repo, it could expose private keys, passwords, and other information that need to be kept private.
+
+Worked with: **Steven Roscoe**
+Sources: https://developer.hashicorp.com/terraform/language/state
+Doc link: https://developer.hashicorp.com/terraform/language/state
+
+
+Q5: Why move state to a **remote backend** like S3? What do **bucket versioning** and **`use_lockfile`** each protect you from?
+
+Answer: There are multiple reasons to move the state to a remote backend. Firstly, there are risks in having your state file on your local device. It can be deleted or even accessed by a virus. S3 has encryption options to protect this data. Another reason is for multiple users to be able t use the state file. If you're working with multiple other engineers, it makes it easier to let multiple users access it when remote. 
+Bucket versioning and use_lockfile protects users from the state file getting corrupted or deleted by retaining older versions of the state file and or keeping the file from being edited.  
+
+Worked with: **Steven Roscoe**
+Sources: https://developer.hashicorp.com/terraform/language/backend/remote / https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html
+Doc link: https://developer.hashicorp.com/terraform/language/backend/remote / https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html
+
+
+Q6: You rename `aws_vpc.app1` to `aws_vpc.run01` and run `terraform plan`. What does the plan show, and **why**? How could you rename it **without** destroying anything?
+
+Answer: The plan will show the vpc name as run01 across every resource that uses or depends on the vpc resource. If the app1 vpc was currently already made, the plan will show that app1 will be destroyed and run01 vpc will be created. There is only one vpc resource on the plan so if you change the name, terraform will assume you created a new vpc to replace what was already made. To rename it without destroying you would used the moved block. You can use the "to and from" convention to get terraform to just replace the resource without deleting anything.
+
+Worked with: **Steven Roscoe**
+Sources: https://developer.hashicorp.com/terraform/language/block/moved / https://developer.hashicorp.com/terraform/cli/commands/plan#planning-modes
+Doc link: https://developer.hashicorp.com/terraform/language/block/moved / https://developer.hashicorp.com/terraform/cli/commands/plan#planning-modes
+
+Q7: How does Terraform know to create the **VPC before the subnets**? Why does `4-NAT.tf` still need `depends_on`?
+
+Answer:  Terraform knows the VPC must be made before the subnets because the subnets require a vpc id as a part of it's configuration.The NAT gateway needs a 'depends_on'  tag because it needs to b conected to a working to igw to even operate. We are telling Terraform to make sure it builds the igw before the nat gateway.
+
+Worked with: **Self**
+Sources: ChatGPT(https://chatgpt.com/share/6b2dd721-b9ac-83ea-91aa-e6d6874ec6e2)
+Doc link: https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/nat_gateway
+
+
+Q8: What's the difference between `terraform plan` + `terraform apply`, and `terraform plan -out=FILE` + `terraform apply FILE`? Why does change control (BAM_9.4) depend on the second way?
+
+Answer: The difference is that using just terraform plan and apply would just have terraform make and execute a plan based on the current configuration in the directory. When we use' 'terraform plan -out=FILE`along with terraform apply FILE, terraform is actually saving a plan to a file that you wil apply a plan directly from. Change control depends on the FILE way so there won't be any variance between the plan that is approved and the plan that actually gets applied.
+
+Worked with: **Self**
+Sources: https://developer.hashicorp.com/terraform/tutorials/cli/apply / https://developer.hashicorp.com/terraform/cli/commands/plan
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/plan / https://developer.hashicorp.com/terraform/tutorials/cli/apply
+
+
+Q9: A teammate changes a route table **in the console**. What will your next `terraform plan` show? What is that called, and how should the team handle it?
+
+Answer: The next terraform plan will show either that resources will be destroyed, or changed. This is called resource drift and the best way to handle this is to instruct your team to not edit any resources being controlled by terraform. You can use IAM policies to block your team members from accessing the resources through the console if necessary.
+
+Worked with: Steven Roscoe
+Sources: https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+Doc link: https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+
+
+Q10: **Design:** you need the same network for **dev, staging, and prod** — without copy-pasting files three times. How would you structure it? Compare at least two approaches and their trade-offs.
+
+Answer: One of the approaches to this problem is using workspaces. Terraform allows you to create a new environment where you can use the same configuration without harming the default state file. And when you are ready, you can merge your work onto the main workspace. It allows different users to work parallel to each other using the same infrastructure, but each workspace has its own plugins and modules which can end up taking up disk space when having multiple workspaces.
+Another option is remote backend. You can get the root module output values from the state snapshot. Because the state file is not locl, different departments can access it. You can also state lock it to avoid file corruption. A downside is that the information that is encrypted on the remote backend may be vunerable once shared to your local machine. 
+
+Worked with: Steven Roscoe
+Sources: https://developer.hashicorp.com/terraform/language/state/remote-state-data
+Doc link: https://developer.hashicorp.com/terraform/cli/workspaces / https://developer.hashicorp.com/terraform/language/state/remote-state-data  / https://developer.hashicorp.com/terraform/language/backend/s3
+
+Q11: **Resilience vs. cost:** the class network has **one** NAT gateway, in `eu-west-1a`. What happens to the private subnets in `1b` and `1c` if `1a` fails? How would you change the Terraform to fix it, what would the plan show, and what would it cost?
+
+Answer: To fix this issue, I would give each public subnet a nat gateway so that if 1a fails, 2a and 3a will still be running and allow the private subnets to still access the internet. The plan would show  'Create 2' and have tags that show where each nat gateway will go. They also have to have elastic IPs attatched to them. The gateways cost $0.048 per hour each and $0.048 per GB of data proccessed.
+
+Worked with: Steven Roscoe
+Sources: https://aws.amazon.com/vpc/pricing/
+Doc link: https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html
+
+
+Q12: **Incident:** `terraform apply` fails halfway — the NAT gateway was created, but the route tables weren't. What state is your infrastructure in? What do you do next, and what must you **never** do?
+
+Answer: If the apply fails partway through, the infrastructure is in a "invalid state".  We must never delete the state file. That will cause confusion and make a mess of the environment. It will cause Terraform to lose track of what has been made, changed, or destroyed. 
+
+Worked with: **Self**
+Sources:  https://developer.hashicorp.com/terraform/cli/commands/apply
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/apply
+
+```
